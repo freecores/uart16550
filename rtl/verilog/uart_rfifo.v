@@ -196,7 +196,7 @@ wire [fifo_pointer_w-1:0] top_plus_1 = top + 1'b1;
 
 raminfr #(fifo_pointer_w,8,fifo_depth) rfifo  
         (.clk(clk), 
-			.we(push), 
+			.we(push & (count<fifo_depth | pop)), 
 			.a(top), 
 			.dpra(bottom), 
 			.di(data_in[fifo_width-1:fifo_width-8]), 
