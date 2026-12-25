@@ -627,7 +627,7 @@ reg lsr2_d; // delayed
 
 always @(posedge clk or posedge wb_rst_i)
 	if (wb_rst_i) lsr2_d <= #1 0;
-	else lsr2_d <= #1 lsr2;
+	else lsr2_d <= #1 rf_pop ? 0 : lsr2; // a new character at the top sets it again
 
 always @(posedge clk or posedge wb_rst_i)
 	if (wb_rst_i) lsr2r <= #1 0;
@@ -638,7 +638,7 @@ reg lsr3_d; // delayed
 
 always @(posedge clk or posedge wb_rst_i)
 	if (wb_rst_i) lsr3_d <= #1 0;
-	else lsr3_d <= #1 lsr3;
+	else lsr3_d <= #1 rf_pop ? 0 : lsr3; // a new character at the top sets it again
 
 always @(posedge clk or posedge wb_rst_i)
 	if (wb_rst_i) lsr3r <= #1 0;
@@ -649,7 +649,7 @@ reg lsr4_d; // delayed
 
 always @(posedge clk or posedge wb_rst_i)
 	if (wb_rst_i) lsr4_d <= #1 0;
-	else lsr4_d <= #1 lsr4;
+	else lsr4_d <= #1 rf_pop ? 0 : lsr4; // a new character at the top sets it again
 
 always @(posedge clk or posedge wb_rst_i)
 	if (wb_rst_i) lsr4r <= #1 0;
